@@ -1,0 +1,44 @@
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Crisis Desk</title>
+<style>
+:root{color-scheme:dark;font:100%/1.5 system-ui;background:#0c1220;color:#eef2fa}body{margin:0}main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:.25em 0}h2{margin:.2em 0}.label{color:#b6c5de;text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;font-weight:700}.panel{padding:1.1rem 1.25rem;margin:1rem 0;border:1px solid #42536e;border-radius:.65rem;background:#151e30}.row{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center}button{font:inherit;font-weight:650;padding:.55em .85em;background:#263854;color:#fff;border:1px solid #8499ba;border-radius:.35rem;cursor:pointer}button:disabled{opacity:.65;cursor:default}button[data-choice=cyan]{border-color:#75e8f3}button[data-choice=crimson]{border-color:#ff91a3}button[data-choice=amber]{border-color:#ffd37f}input[type=range]{width:100%;margin:0;accent-color:#75e8f3}svg{display:block;width:100%;height:5rem;background:#101827;border-radius:.35rem}audio{display:block;max-width:100%;margin:.65rem 0}:focus-visible{outline:3px solid #ffe09a;outline-offset:4px}.muted{color:#b6c5de}.timer{font-variant-numeric:tabular-nums}.ticker{border-left:.25rem solid #75e8f3}p{margin:.55rem 0}[hidden]{display:none!important}
+</style>
+<main>
+<header><span class="label">NovaChain / Incident response / Case 001</span><h1>AI Crisis Desk</h1></header>
+<section class="panel" id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">Ghost-Recruiter Call</h2>
+<p>The candidate laughs a beat late. The engineer remembers waiting for the Echo Machine to get that laugh right. Now someone at NovaChain is about to trust it.</p>
+<p>Inspect the recording, mark the late laugh, then decide what to do with the evidence. You can make any available decision without marking the clue.</p>
+<p><label><input id="untimed" type="checkbox"> Untimed mode (same evidence and rewards)</label></p>
+<p><label><input id="equipped" type="checkbox"> Equip Phantom-Voice (enables Crimson)</label></p>
+<button id="start">Open call</button>
+</section>
+<section class="panel" id="case" aria-labelledby="case-title" hidden>
+<div class="row"><h2 id="case-title" tabindex="-1">Ghost-Recruiter Call</h2><strong class="timer" id="timer" role="timer" aria-live="off"></strong><button id="pause" aria-pressed="false">Pause</button></div>
+<div id="controls">
+<p class="muted">Scrub with the arrow keys or jump using the caption timeline. Mark the laugh where it actually lands.</p>
+<svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M25.5,37.0v6.0M26.5,33.5v13.0M27.5,30.4v19.1M28.5,28.0v23.9M29.5,27.3v25.5M30.5,27.2v25.5M31.5,28.1v23.8M32.5,30.2v19.6M33.5,33.3v13.4M34.5,37.0v5.9M42.5,38.5v3.0M43.5,36.5v7.0M44.5,34.4v11.1M45.5,32.4v15.3M46.5,30.6v18.7M47.5,29.0v22.0M48.5,27.6v24.8M49.5,26.9v26.2M50.5,26.3v27.3M51.5,26.2v27.7M52.5,26.2v27.5M53.5,26.8v26.5M54.5,27.6v24.8M55.5,29.0v21.9M56.5,30.7v18.6M57.5,32.4v15.1M58.5,34.6v10.8M59.5,36.4v7.1M60.5,38.5v3.1M200.5,35.5v9.0M201.5,30.8v18.4M202.5,28.4v23.2M203.5,28.3v23.4M204.5,29.2v21.6M205.5,33.1v13.9M206.5,38.0v4.0M240.5,34.5v11.0M241.5,27.9v24.2M242.5,21.4v37.3M243.5,15.5v49.1M244.5,10.7v58.5M245.5,7.4v65.1M246.5,6.0v68.0M247.5,6.0v68.0M248.5,7.3v65.5M249.5,10.4v59.2M250.5,15.4v49.2M251.5,21.7v36.7M252.5,28.8v22.5M253.5,35.8v8.4M259.5,35.0v9.9M260.5,28.4v23.2M261.5,21.8v36.4M262.5,16.1v47.9M263.5,11.8v56.4M264.5,9.5v61.1M265.5,9.1v61.7M266.5,9.6v60.8M267.5,11.6v56.8M268.5,15.9v48.1M269.5,22.0v36.0M270.5,29.1v21.7M271.5,36.4v7.3M277.5,35.3v9.5M278.5,31.2v17.5M279.5,25.0v30.1M280.5,19.5v41.0M281.5,15.5v49.0M282.5,13.7v52.7M283.5,13.4v53.2M284.5,13.7v52.6M285.5,16.1v47.8M286.5,20.7v38.7M287.5,24.5v31.0M288.5,30.3v19.4M289.5,37.0v6.1" fill="none" stroke="#75e8f3" stroke-width="1"/><line id="cursor" x1="0" x2="0" y1="0" y2="80" stroke="#ffe09a" stroke-width="2"/></svg>
+<label for="seek">Recording position · <span id="position">0.00 s</span></label>
+<input id="seek" type="range" min="0" max="4" step="0.05" value="0">
+<audio id="audio" controls preload="metadata" src="call.wav" aria-label="Fixed recruiter call audio"></audio>
+<p class="label">Caption timeline</p>
+<div class="row"><button data-time="2">2.0 s · Expected reaction</button><button data-time="2.4">2.4 s · Candidate laughs</button><button id="mark">Mark anomaly</button></div>
+<p id="clue" role="status">No anomaly marked.</p>
+<h3>Decide what happens to the call</h3>
+<div class="row"><button data-choice="cyan">Cyan · Quarantine</button><button data-choice="crimson" aria-describedby="gate">Crimson · Claim signal</button><button data-choice="amber">Amber · Preserve</button></div>
+<p class="muted" id="gate"></p>
+</div>
+<p id="paused" hidden>Call paused. Resume to inspect the recording and make a decision.</p>
+</section>
+<section class="panel" id="results" aria-labelledby="result-title" hidden>
+<span class="label">Event log</span><h2 id="result-title" tabindex="-1"></h2><p id="effects"></p><p id="finding" class="muted"></p><button id="replay">Replay call</button>
+</section>
+<section class="panel ticker" aria-labelledby="news-title"><h2 class="label" id="news-title">City news ticker</h2><p id="headline" role="status">Standing by for a confirmed outcome.</p></section>
+</main>
+<script src="config.js"></script>
+<script src="game.js"></script>
+</html>
